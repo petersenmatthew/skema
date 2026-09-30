@@ -129,8 +129,6 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({
   };
 
   const draftProvider = detectKeyProvider(keyDraft.trim());
-  const hasAnyKey = PROVIDER_ORDER.some((p) => apiKeys[p] || visionModels?.providers[p]?.keySource === 'env');
-
   if (!isOpen) return null;
 
   const isDark = theme === 'dark';
@@ -263,21 +261,9 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({
             )}
           </div>
           <div style={{ fontSize: 10, color: keyDraft.trim() && !draftProvider ? '#ef4444' : mutedColor, marginTop: 4, lineHeight: 1.3 }}>
-            {keyDraft.trim() && !draftProvider ? (
-              'Keys start with AIza (Google), sk-ant- (Anthropic), or sk- (OpenAI).'
-            ) : (
-              <>
-                Stored in this browser only.
-                {!hasAnyKey && (
-                  <>
-                    {' '}Get a free key at{' '}
-                    <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" style={{ color: isDark ? '#93c5fd' : '#2563eb' }}>
-                      Google AI Studio
-                    </a>
-                  </>
-                )}
-              </>
-            )}
+            {keyDraft.trim() && !draftProvider
+              ? 'Keys start with AIza (Google), sk-ant- (Anthropic), or sk- (OpenAI).'
+              : 'Stored in this browser only.'}
           </div>
         </div>
 
