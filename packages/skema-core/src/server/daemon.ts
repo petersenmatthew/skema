@@ -374,7 +374,7 @@ const handlers: Record<string, MessageHandler> = {
             type: 'ai-event',
             event: {
               type: 'text',
-              content: `[Vision not available - add your API key in Settings (gear icon)]`,
+              content: `[No vision key - the drawing image is sent to your agent directly]`,
               timestamp: new Date().toISOString(),
               provider: requestProvider,
             },

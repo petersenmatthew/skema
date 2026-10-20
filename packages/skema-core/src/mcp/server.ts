@@ -273,14 +273,20 @@ const TOOLS = [
 // =============================================================================
 
 type ToolResult = {
-  content: Array<{ type: 'text'; text: string }>;
+  content: Array<{ type: 'text'; text: string } | { type: 'image'; data: string; mimeType: string }>;
   isError?: boolean;
 };
 
+// Move drawing PNGs out of the JSON into image blocks so the agent's own model can see them
 function success(data: unknown): ToolResult {
-  return {
-    content: [{ type: 'text', text: JSON.stringify(data, null, 2) }],
-  };
+  const images: ToolResult['content'] = [];
+  const text = JSON.stringify(data, (key, value) => {
+    if (key !== 'drawingImage' || typeof value !== 'string') return value;
+    const match = value.match(/^data:(image\/\w+);base64,/);
+    images.push({ type: 'image', data: value.slice(match?.[0].length ?? 0), mimeType: match?.[1] ?? 'image/png' });
+    return `see image ${images.length}`;
+  }, 2);
+  return { content: [{ type: 'text', text }, ...images] };
 }
 
 function error(message: string): ToolResult {
