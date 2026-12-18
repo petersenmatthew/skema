@@ -1,7 +1,11 @@
 import React from "react"
 import type { Metadata } from 'next'
+import { Inter, Geist_Mono } from 'next/font/google'
 import './globals.css'
 import { SkemaOverlay } from "@/components/skema-overlay"
+
+const sans = Inter({ subsets: ['latin'], variable: '--font-sans' })
+const mono = Geist_Mono({ subsets: ['latin'], variable: '--font-mono' })
 
 export const metadata: Metadata = {
   title: 'Skema',
@@ -28,13 +32,8 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={`${sans.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
-        {/* Clash Display font from Fontshare */}
-        <link
-          href="https://api.fontshare.com/v2/css?f[]=clash-display@200,300,400,500,600,700&display=swap"
-          rel="stylesheet"
-        />
         <script
           dangerouslySetInnerHTML={{
             __html: `
@@ -48,7 +47,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="font-clash antialiased" suppressHydrationWarning>
+      <body className="font-sans antialiased" suppressHydrationWarning>
         {children}
         <SkemaOverlay />
       </body>

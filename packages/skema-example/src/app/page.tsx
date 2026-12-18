@@ -1,75 +1,44 @@
-import { Header } from "@/components/docs/header"
-import { ThemedLogo } from "@/components/docs/themed-logo"
 import Link from "next/link"
+import { DocsShell } from "@/components/docs/shell"
+import { CodeBlock } from "@/components/docs/code-block"
+import { Kbd } from "@/components/docs/kbd"
 
 export default function OverviewPage() {
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <Header />
-      <main className="pb-12">
-        <div className="mx-auto max-w-2xl px-6 py-12">
-          {/* Hero */}
-          <section className="mb-12">
-            <ThemedLogo className="h-30 w-auto" />
-            <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
-              art == design == code.
-            </p>
-            <div className="mt-8 flex gap-3">
-              <Link
-                href="/install"
-                className="inline-flex h-9 items-center justify-center rounded-md bg-foreground px-4 text-sm font-medium text-background transition-colors hover:bg-foreground/90"
-              >
-                Get Started
-              </Link>
-              <a href="https://github.com/petersenmatthew/skema" className="inline-flex h-9 items-center justify-center rounded-md border border-border px-4 text-sm font-medium text-foreground transition-colors hover:bg-muted">GitHub</a>
-            </div>
-  
-          </section>
+    <DocsShell>
+      <h1>Draw on your site. Your agent writes the code.</h1>
+      <p className="mt-3">
+        Skema is a drawing overlay for React apps in development. Select an element or sketch a change,
+        add a note, and Gemini or Claude edits your code.
+      </p>
+      <CodeBlock code="npm install skema-core" />
 
-          {/* What is Skema */}
-          <section className="mb-10">
-            <div className="leading-relaxed text-lg text-muted-foreground">
-              <ThemedLogo className="inline-block h-6 w-auto align-middle" /> is an <a href="https://www.npmjs.com/package/skema-core" className="rounded bg-muted px-1.5 py-0.5 font-mono text-sm text-foreground no-underline transition-opacity hover:opacity-70">npm package</a> that provides a drawing overlay for annotating and manipulating DOM elements visually. It sits on top of your localhost website, allowing developers to annotate, draw, and select DOM elements directly on the live page.
-            </div>
-            <p className="mt-4 leading-relaxed text-lg text-muted-foreground">
-              <strong className="text-foreground">We made website development drawable.</strong> Scribble on your localhost like a whiteboard,
-              point at what bothers you, and connect directly to AI coding agents.
-              Because explaining which "the button should be 50% left" is way harder than just... moving it.
-            </p>
-          </section>
+      <h2>How it works</h2>
+      <ol>
+        <li>
+          Press <Kbd keys={["⌘", "⇧", "E"]} /> to open the overlay.
+        </li>
+        <li>Click, lasso, or draw on the page.</li>
+        <li>Add a note, like &ldquo;make this bigger.&rdquo;</li>
+        <li>Your agent edits the code. Revert any change with one click.</li>
+      </ol>
 
-          {/* Key Concepts */}
-          <section className="mb-8">
-            <h2 className="mb-6 text-xs font-medium uppercase tracking-widest text-muted-foreground">Key Concepts</h2>
-            <div className="space-y-4">
-              <Link href="/features#drawing-overlay" className="flex justify-between border-b border-border pb-4 text-foreground no-underline transition-colors hover:opacity-70">
-                <span className="font-mono text-sm">Drawing Overlay</span>
-                <span className="text-sm text-muted-foreground">Transparent layer powered by tldraw</span>
-              </Link>
-              <Link href="/features#lasso-select" className="flex justify-between border-b border-border pb-4 text-foreground no-underline transition-colors hover:opacity-70">
-                <span className="font-mono text-sm">Lasso Select</span>
-                <span className="text-sm text-muted-foreground">Freeform multi-element selection</span>
-              </Link>
-              <Link href="/features#context-capture" className="flex justify-between border-b border-border pb-4 text-foreground no-underline transition-colors hover:opacity-70">
-                <span className="font-mono text-sm">Context Capture</span>
-                <span className="text-sm text-muted-foreground">Screenshot + DOM analysis</span>
-              </Link>
-              <Link href="/features#ai-generation" className="flex justify-between border-b border-border pb-4 text-foreground no-underline transition-colors hover:opacity-70">
-                <span className="font-mono text-sm">AI Code Generation</span>
-                <span className="text-sm text-muted-foreground">Gemini CLI integration</span>
-              </Link>
-              <Link href="/features#instant-updates" className="flex justify-between pb-4 text-foreground no-underline transition-colors hover:opacity-70">
-                <span className="font-mono text-sm">Instant Updates</span>
-                <span className="text-sm text-muted-foreground">Zero-friction workflow</span>
-              </Link>
-            </div>
-          </section>
+      <h2>Try it</h2>
+      <p>
+        Skema is running on this page. Press <Kbd keys={["⌘", "⇧", "E"]} /> and draw on anything. To apply
+        changes, <Link href="/install">install it</Link> in your own project.
+      </p>
 
-        </div>
-        <p className="mt-8 text-center text-xs text-muted-foreground">
-          Made by Matthew Petersen & Justin Wu
-        </p>
-      </main>
-    </div>
+      <h2>What your agent gets</h2>
+      <ul>
+        <li>A CSS selector and DOM path for each element</li>
+        <li>Your drawing, described by a vision model</li>
+        <li>Your note</li>
+      </ul>
+      <p className="mt-3">
+        Pointing beats describing. &ldquo;The blue button in the sidebar&rdquo; becomes{" "}
+        <code>aside &gt; button.primary</code>.
+      </p>
+    </DocsShell>
   )
 }

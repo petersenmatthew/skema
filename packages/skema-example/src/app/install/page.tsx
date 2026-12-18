@@ -1,132 +1,56 @@
-import { Header } from "@/components/docs/header"
+import { DocsShell } from "@/components/docs/shell"
 import { CodeBlock } from "@/components/docs/code-block"
 import { Kbd } from "@/components/docs/kbd"
 
+const shortcuts: Array<[string, string[]]> = [
+  ["Toggle overlay", ["⌘", "⇧", "E"]],
+  ["Select", ["S"]],
+  ["Draw", ["D"]],
+  ["Lasso", ["L"]],
+  ["Erase", ["E"]],
+  ["Cancel", ["Esc"]],
+]
+
 export default function InstallPage() {
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <Header />
-      <main className="pb-24">
-        <div className="mx-auto max-w-2xl px-6 py-16">
-          {/* Title */}
-          <section className="mb-16">
-            <h1 className="text-4xl font-bold tracking-tight">Installation</h1>
-            <p className="mt-4 text-muted-foreground">
-              Get up and running with Skema in minutes.
-            </p>
-          </section>
+    <DocsShell>
+      <h1>Install</h1>
+      <p className="mt-3">Requires React 19. Works with Next.js, Vite, and Remix.</p>
 
-          {/* Step 1: Package Install */}
-          <section className="mb-16">
-            <h2 className="mb-6 text-xs font-medium uppercase tracking-widest text-muted-foreground">1. Install Package</h2>
-            <CodeBlock
-              language="bash"
-              code={`bun add skema-core
-# or: npm install skema-core`}
-            />
-            <p className="mt-4 text-sm text-muted-foreground">
-              Requires <strong className="text-foreground">React 19+</strong>. Works with Next.js, Vite, Remix, and Create React App.
-            </p>
-          </section>
+      <h2>1. Add the package</h2>
+      <CodeBlock code="npm install skema-core" />
 
-          {/* Step 2: Configure Project */}
-          <section className="mb-16">
-            <h2 className="mb-6 text-xs font-medium uppercase tracking-widest text-muted-foreground">2. Configure Project</h2>
-            <CodeBlock
-              language="bash"
-              code={`bunx skema-core init
-# or: npx skema-core init`}
-            />
-            <p className="mt-4 text-sm text-muted-foreground">
-              Detects your framework and configures it automatically — disables{" "}
-              <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-xs">React.StrictMode</code> for tldraw compatibility
-              and adds <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-xs">transpilePackages</code> for Next.js.
-            </p>
-          </section>
+      <h2>2. Configure</h2>
+      <CodeBlock code="npx skema-core init" />
+      <p>
+        Detects your framework, turns off <code>StrictMode</code>, and sets <code>transpilePackages</code> for
+        Next.js.
+      </p>
 
-          {/* Step 3: Add Component */}
-          <section className="mb-16">
-            <h2 className="mb-6 text-xs font-medium uppercase tracking-widest text-muted-foreground">3. Add to Your App</h2>
-            <CodeBlock
-              language="tsx"
-              code={`import { Skema } from 'skema-core';
+      <h2>3. Render it</h2>
+      <CodeBlock
+        code={`import { Skema } from "skema-core"
 
-export default function Page() {
-  return (
-    <>
-      <main>{/* Your content */}</main>
-      {process.env.NODE_ENV === 'development' && <Skema />}
-    </>
-  );
-}`}
-            />
-          </section>
+{process.env.NODE_ENV === "development" && <Skema />}`}
+      />
 
-          {/* Step 4: Start the Daemon */}
-          <section className="mb-16">
-            <h2 className="mb-6 text-xs font-medium uppercase tracking-widest text-muted-foreground">4. Start the Daemon</h2>
-            <CodeBlock
-              language="bash"
-              code={`bunx skema-core
-# or: npx skema-core`}
-            />
-            <p className="mt-4 text-sm text-muted-foreground">
-              Run this in a separate terminal. Starts a WebSocket server on{" "}
-              <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-xs">ws://localhost:9999</code> that
-              connects to your AI provider. Requires{" "}
-              <a
-                href="https://github.com/google-gemini/gemini-cli"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-foreground underline underline-offset-2 hover:text-primary"
-              >
-                Gemini CLI
-              </a>
-              {" "}or{" "}
-              <a
-                href="https://docs.anthropic.com/en/docs/claude-code"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-foreground underline underline-offset-2 hover:text-primary"
-              >
-                Claude Code
-              </a>
-              {" "}installed globally.
-            </p>
-          </section>
+      <h2>4. Start the daemon</h2>
+      <CodeBlock code="npx skema-core" />
+      <p>
+        Run it in a second terminal. It needs{" "}
+        <a href="https://github.com/google-gemini/gemini-cli">Gemini CLI</a> or{" "}
+        <a href="https://docs.anthropic.com/en/docs/claude-code">Claude Code</a> installed and signed in.
+      </p>
 
-          {/* Keyboard Shortcuts */}
-          <section>
-            <h2 className="mb-6 text-xs font-medium uppercase tracking-widest text-muted-foreground">Keyboard Shortcuts</h2>
-            <div className="space-y-3">
-              <div className="flex items-center justify-between">
-                <span className="text-sm text-muted-foreground">Toggle overlay</span>
-                <Kbd keys={["Cmd", "Shift", "E"]} />
-              </div>
-              <div className="flex items-center justify-between">
-                <span className="text-sm text-muted-foreground">Select Tool</span>
-                <Kbd keys={["S"]} />
-              </div>
-              <div className="flex items-center justify-between">
-                <span className="text-sm text-muted-foreground">Draw Tool</span>
-                <Kbd keys={["D"]} />
-              </div>
-              <div className="flex items-center justify-between">
-                <span className="text-sm text-muted-foreground">Lasso Select</span>
-                <Kbd keys={["L"]} />
-              </div>
-              <div className="flex items-center justify-between">
-                <span className="text-sm text-muted-foreground">Eraser</span>
-                <Kbd keys={["E"]} />
-              </div>
-              <div className="flex items-center justify-between">
-                <span className="text-sm text-muted-foreground">Cancel</span>
-                <Kbd keys={["Esc"]} />
-              </div>
-            </div>
-          </section>
-        </div>
-      </main>
-    </div>
+      <h2>Shortcuts</h2>
+      <div className="divide-y divide-border">
+        {shortcuts.map(([label, keys]) => (
+          <div key={label} className="flex items-center justify-between py-2">
+            <span>{label}</span>
+            <Kbd keys={keys} />
+          </div>
+        ))}
+      </div>
+    </DocsShell>
   )
 }
